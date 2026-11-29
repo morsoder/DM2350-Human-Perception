@@ -45,8 +45,13 @@ public class SceneBucketManager : MonoBehaviour
             return false;
         }
 
+        if (!DataLogger.TryBeginStudy(group)) return false;
+
         Instance.returnToStudyStart = true;
-        return Instance.TryLoadNextRandomScene(null);
+        if (Instance.TryLoadNextRandomScene(null)) return true;
+
+        DataLogger.Instance.EndSession();
+        return false;
     }
 
     public static void PrepareStudyScene(Scene scene, DM2350.Recording.RouteRecorder recorder)

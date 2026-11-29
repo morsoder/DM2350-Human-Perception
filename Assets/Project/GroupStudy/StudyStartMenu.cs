@@ -7,9 +7,9 @@ public sealed class StudyStartMenu : MonoBehaviour
 {
     private static readonly string[] GroupLabels =
     {
-        "1   Daylight",
-        "2   Low-light night",
-        "3   Bright night"
+        "Scene A",
+        "Scene B",
+        "Scene C"
     };
 
     private static readonly Color Background = new Color32(18, 25, 33, 255);
